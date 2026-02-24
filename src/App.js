@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import './App.css';
-import { getUsers, updateUser } from './services/Api';
+import { getUsers, updateUser, createUser, deleteUser } from './services/Api';
+import ClienteForm from './components/ClienteForm';
+import ClienteLista from './components/ClienteLista';
 
 function App() {
   const [users,setUsers] = useState([])
@@ -23,10 +25,25 @@ function App() {
     }
     setEditingUser(null)
   }
+  const handleDelete = async (id)=>{
+    await deleteUser(id)
+    setUsers(users.filter(u => u.id !== id))
+  }
+  const handleEdit = (user)=>{
+    setEditingUser(user)
+  }
   return (
     <div className="App">
       <header className="App-header">
-        
+        <ClienteForm
+         onSave = {handleSave}
+         editingUser = {editingUser}
+        />
+        <ClienteLista
+          users = {users}
+          onDelete = {handleDelete}
+          onEdit = {handleEdit}
+        />
       </header>
     </div>
   );

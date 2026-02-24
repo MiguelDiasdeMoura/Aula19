@@ -5,7 +5,7 @@ export const getUsers = async ()=>{
 }
 //json = javascript objective native
 
-export const createUser = async () =>{
+export const createUser = async (user) =>{
     const response = await fetch(BASE_URL,{
         method: "POST",
         headers: {"Content-Type": "application/json"},

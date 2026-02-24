@@ -1,4 +1,4 @@
-function ClienteLista(){
+function ClienteLista({users, onEdit, onDelete}){
 return (
     <table className="table table-striped">
       <thead className="table-dark">
@@ -11,7 +11,7 @@ return (
       <tbody>
         {users.map(user => (
           <tr key={user.id}>
-            <td>{user.nome}</td>
+            <td>{user.name}</td>
             <td>{user.email}</td>
             <td>
               <button
@@ -34,4 +34,4 @@ return (
     </table>
   );
 }
-export default ClienteLista()
+export default ClienteLista

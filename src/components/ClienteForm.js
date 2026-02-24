@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 function ClienteForm({onSave, editingUser}){
     const [formData, setFormData] = useState({
-        nome:"",
+        name:"",
         email:""
     })
     useEffect(()=>{
@@ -14,13 +14,13 @@ function ClienteForm({onSave, editingUser}){
     const handleChange = (e)=>{
         setFormData({
             ...formData,
-            [e.target.nome]: e.target.value
+            [e.target.name]: e.target.value
         })
     }
     const handleSubmit = (e)=>{
         e.preventDefault()
         onSave(formData)
-        setFormData({ nome: "",email:""})
+        setFormData({ name: "",email:""})
     }
     return (
     <form onSubmit={handleSubmit} className="card p-3 mb-4">
@@ -28,9 +28,9 @@ function ClienteForm({onSave, editingUser}){
         <label className="form-label">Nome</label>
         <input
           type="text"
-          name="nome"
+          name="name"
           className="form-control"
-          value={formData.nome}
+          value={formData.name}
           onChange={handleChange}
           required
         />
@@ -54,4 +54,4 @@ function ClienteForm({onSave, editingUser}){
     </form>
   );
 }
-export default ClienteForm()
+export default ClienteForm
